@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #090807;
+  --bg-dark: #0E0D0B;
+  --bg-charcoal: #12110E;
+  --surface-dark: #191714;
+  --surface-elevated: #221F1A;
+  --brand-primary: #F2C81B;
+  --brand-gold: #F3D522;
+  --brand-gold-soft: #F9DE59;
+  --text-dark: #F4F2EC;
+  --text-muted-dark: #A19C92;
+}
+
+@theme {
+  --color-bg-obsidian: #090807;
+  --color-bg-dark: #0E0D0B;
+  --color-bg-charcoal: #12110E;
+  --color-surface-dark: #191714;
+  --color-surface-elevated: #221F1A;
+  --color-brand-primary: #F2C81B;
+  --color-brand-gold: #F3D522;
+  --color-brand-gold-soft: #F9DE59;
+  --color-text-dark: #F4F2EC;
+  --color-text-muted-dark: #A19C92;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-obsidian);
+    color: var(--text-dark);
+    scroll-padding-top: 5.25rem;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-dark);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button, a, input, select, textarea {
+    outline: none;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gallery-text-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-text-enter {
+  animation: gallery-text-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes featured-copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.featured-copy-enter {
+  animation: featured-copy-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.featured-copy-delay-1 {
+  animation-delay: 55ms;
+}
+
+.featured-copy-delay-2 {
+  animation-delay: 110ms;
+}
+
+.featured-copy-delay-3 {
+  animation-delay: 160ms;
+}
+
+@keyframes featured-review-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.featured-review-enter {
+  animation: featured-review-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes featured-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.featured-progress-bar {
+  transform-origin: left center;
+  animation-name: featured-progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-text-enter,
+  .featured-copy-enter,
+  .featured-review-enter,
+  .featured-progress-bar {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+/* Nocturnal dark aesthetic for Google Maps embed */
+.dark-map-frame {
+  filter: grayscale(25%) invert(92%) hue-rotate(180deg) brightness(92%) contrast(94%);
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #161411 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
